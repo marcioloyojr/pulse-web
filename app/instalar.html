@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instalar o Pulse</title>
+<meta name="theme-color" content="#131316">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root{color-scheme:dark;--cob:#2F54EB;--peach:#FF8A7A;--ink:#F5F5F7;--sub:#A1A1A6;--bg:#131316;--bg2:#1D1D22}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+  main{max-width:560px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 48px}
+  .hd{display:flex;align-items:center;gap:14px}.hd img{width:64px;height:64px;border-radius:16px}
+  h1{font-size:40px;line-height:1;letter-spacing:-.045em;margin:22px 0 10px}.lead{color:var(--sub);margin:0 0 22px;font-size:17px}
+  .card{background:var(--bg2);border-radius:24px;padding:18px 18px 20px;margin-top:12px}.card.on{box-shadow:inset 0 0 0 1.5px var(--peach)}
+  .card h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}.card p{margin:0;color:var(--sub);font-size:14.5px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:27px;background:var(--cob);color:#fff;font-weight:700;font-size:17px;text-decoration:none;margin-top:14px}
+  .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+  ol{margin:12px 0 0;padding-left:20px;color:var(--sub);font-size:14.5px}ol li{margin:6px 0}ol b{color:var(--ink)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#141414;background:var(--peach);border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:3px}
+  .note{color:var(--sub);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <div class="hd"><img src="icons/icon-192.png" alt=""><b style="font-size:22px;letter-spacing:-.02em">Pulse</b></div>
+  <h1>Treino, dieta e corrida num app só.</h1>
+  <p class="lead">Grátis, sem loja e sem anúncios. Escolha o seu celular.</p>
+
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <p>App completo: GPS e passos com a tela desligada, lembretes e tudo mais.</p>
+    <a class="btn" href="https://github.com/marcioloyojr/pulse-web/releases/latest/download/Pulse.apk">Baixar o app Android</a>
+    <ol>
+      <li>Abra o arquivo <b>Pulse.apk</b> quando o download terminar.</li>
+      <li>Se o Android pedir, toque em <b>Configurações</b> e permita <b>instalar apps desta fonte</b>. Depois volte e toque em <b>Instalar</b>.</li>
+      <li>Se aparecer um aviso do Play Protect ou de desenvolvedor não verificado, toque em <b>Mais detalhes → Instalar mesmo assim</b>.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="iphone">
+    <h2>iPhone</h2>
+    <p>O Pulse vira um app na sua tela inicial, direto pelo Safari.</p>
+    <a class="btn" href="./#inicio">Abrir o Pulse</a>
+    <ol>
+      <li>Abra esta página no <b>Safari</b>.</li>
+      <li>Toque em <b>Abrir o Pulse</b>, depois em <b>Compartilhar</b> (o quadrado com a seta) e em <b>Adicionar à Tela de Início</b>.</li>
+      <li>Abra o Pulse pelo ícone novo. No iPhone o GPS grava com a tela ligada; para correr com a tela apagada, grave no relógio ou no Strava e importe.</li>
+    </ol>
+  </section>
+
+  <a class="btn ghost" href="./#inicio">Usar no navegador agora</a>
+  <p class="note">Já usa o Pulse em outro aparelho? No app antigo, abra Perfil → Levar meu progresso e mande o arquivo para o novo.</p>
+</main>
+<script>
+  // destaca o cartão do celular de quem abriu a página
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
+  const el = document.getElementById(ios ? 'iphone' : and ? 'android' : '');
+  if (el) { el.classList.add('on'); el.querySelector('h2').insertAdjacentHTML('beforeend', '<span class="tag">Seu celular</span>'); if (ios) el.parentNode.insertBefore(el, document.getElementById('android')); }
+</script>
+</body>
+</html>

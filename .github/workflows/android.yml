@@ -1,0 +1,64 @@
+name: Gerar app Android do Pulse
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', 'android-nativo/**', '.github/workflows/android.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Abrir a chave de assinatura
+        env:
+          KEY: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Falta o segredo KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android-nativo/pulse.keystore.enc -out android-nativo/pulse.keystore -pass env:KEY
+
+      - name: Montar o projeto
+        working-directory: android-nativo
+        run: |
+          rm -rf www android
+          cp -r ../app www
+          npm install
+          npx cap add android
+          python3 preparar.py
+          npx cap sync android
+
+      - name: Gerar o APK
+        working-directory: android-nativo/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Publicar o APK para baixar no celular
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android-nativo/android/app/build/outputs/apk/debug/app-debug.apk Pulse.apk
+          TAG="v2.${{ github.run_number }}"
+          gh release create "$TAG" Pulse.apk --repo "${{ github.repository }}" --title "Pulse $TAG" --latest \
+            --notes "Baixe o Pulse.apk no celular e instale. Ele entra por cima da versão anterior e mantém seus dados."

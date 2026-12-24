@@ -1,0 +1,6 @@
+{
+  "appId": "app.pulse.treino",
+  "appName": "Pulse",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
